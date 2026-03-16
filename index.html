@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeVerse - Enterprise HR Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Orbitron:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #00d4ff;
+            --secondary-color: #ff00ff;
+            --accent-color: #ff6b35;
+            --dark-bg: #0a0e27;
+            --card-bg: rgba(15, 23, 42, 0.8);
+            --border-color: rgba(0, 212, 255, 0.3);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #1a1a3e 50%, #2d1b4e 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR STYLES */
+        .navbar {
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 2px solid var(--border-color);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Orbitron', monospace;
+            letter-spacing: 2px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.3rem;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .nav-btn {
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid var(--border-color);
+            color: #a0a0a0;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .nav-btn:hover {
+            background: rgba(0, 212, 255, 0.2);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 30px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .page-title {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color), #00ff88);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s ease infinite;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: #a0a0a0;
+            font-weight: 300;
+        }
+
+        /* PANELS */
+        .panel {
+            display: none;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        /* DEPARTMENT SELECTOR */
+        .department-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .dept-button {
+            background: rgba(0, 212, 255, 0.1);
+            border: 2px solid var(--border-color);
+            color: #a0a0a0;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dept-button:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            background: rgba(0, 212, 255, 0.15);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+        }
+
+        .dept-button.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        /* SEARCH & CONTROLS */
+        .controls-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .control-group {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(15px);
+            position: relative;
+        }
+
+        .control-label {
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 18px;
+            font-size: 1rem;
+            background: rgba(0, 212, 255, 0.05);
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .search-input::placeholder {
+            color: #666;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .topic-select {
+            width: 100%;
+            padding: 14px 18px;
+            font-size: 1rem;
+            background: rgba(0, 212, 255, 0.05);
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            color: #fff;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .topic-select:hover, .topic-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+            outline: none;
+        }
+
+        .topic-select option {
+            background: #1a1a3e;
+            color: #fff;
+        }
+
+        /* SEARCH DROPDOWN */
+        .search-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 100;
+            display: none;
+            margin-top: -5px;
+        }
+
+        .search-dropdown.show {
+            display: block;
+        }
+
+        .search-item {
+            padding: 12px 18px;
+            color: #d0d0d0;
+            cursor: pointer;
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+        }
+
+        .search-item:hover {
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--primary-color);
+            padding-left: 25px;
+        }
+
+        .search-item:last-child {
+            border-bottom: none;
+        }
+
+        /* CONTENT SECTION */
+        .content-section {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px;
+            border: 2px solid var(--border-color);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            display: none;
+        }
+
+        .content-section.show {
+            display: block;
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .topic-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .topic-icon {
+            font-size: 2.5rem;
+            filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.5));
+        }
+
+        .topic-info h1 {
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .topic-meta {
+            font-size: 0.9rem;
+            color: #a0a0a0;
+        }
+
+        /* DESCRIPTION */
+        .description-box {
+            background: rgba(0, 212, 255, 0.05);
+            border-left: 4px solid var(--primary-color);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .description-title {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+        }
+
+        .description-text {
+            color: #d0d0d0;
+            line-height: 1.7;
+        }
+
+        /* QUESTIONS */
+        .questions-section {
+            margin-top: 35px;
+            padding-top: 30px;
+            border-top: 2px solid var(--border-color);
+        }
+
+        .questions-title {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .question-button {
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid var(--border-color);
+            color: #d0d0d0;
+            padding: 15px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            text-align: left;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-button:hover {
+            background: rgba(0, 212, 255, 0.2);
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.2);
+        }
+
+        .question-button strong {
+            color: var(--primary-color);
+        }
+
+        /* CV ANALYZER */
+        .cv-upload-section {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px;
+            border: 2px solid var(--border-color);
+            backdrop-filter: blur(15px);
+            margin-bottom: 30px;
+        }
+
+        .upload-area {
+            border: 3px dashed var(--primary-color);
+            border-radius: 15px;
+            padding: 60px 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background: rgba(0, 212, 255, 0.05);
+        }
+
+        .upload-area:hover {
+            background: rgba(0, 212, 255, 0.1);
+            border-color: var(--secondary-color);
+        }
+
+        .upload-area.dragging {
+            background: rgba(0, 212, 255, 0.15);
+            border-color: var(--secondary-color);
+            transform: scale(1.02);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .upload-text {
+            color: #a0a0a0;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+
+        #cvFile {
+            display: none;
+        }
+
+        .upload-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .candidate-profile {
+            background: rgba(0, 212, 255, 0.05);
+            border: 2px solid var(--border-color);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            display: none;
+        }
+
+        .candidate-profile.show {
+            display: block;
+            animation: slideIn 0.4s ease;
+        }
+
+        .profile-section {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .profile-section:last-child {
+            border-bottom: none;
+        }
+
+        .section-label {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .section-content {
+            color: #d0d0d0;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .loading-spinner {
+            text-align: center;
+            padding: 20px;
+            color: var(--primary-color);
+        }
+
+        /* POPUP */
+        #questionPopup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            background: linear-gradient(135deg, rgba(10,14,39,0.98), rgba(30,20,50,0.98));
+            backdrop-filter: blur(30px);
+            color: #fff;
+            padding: 50px;
+            border-radius: 20px;
+            z-index: 10004;
+            box-shadow: 0 50px 150px rgba(0,0,0,0.95), 0 0 80px rgba(0,212,255,0.3);
+            border: 2px solid var(--border-color);
+            max-width: 800px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            display: none;
+            animation: popupIn 0.4s ease;
+        }
+
+        @keyframes popupIn {
+            from {
+                transform: translate(-50%, -50%) scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+        }
+
+        #questionPopup.show {
+            display: block;
+        }
+
+        .popup-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.8rem;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        .popup-question {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #d0d0d0;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: rgba(0,212,255,0.08);
+            border-left: 4px solid var(--primary-color);
+            border-radius: 8px;
+        }
+
+        .popup-answer {
+            background: rgba(0, 255, 136, 0.08);
+            border-left: 4px solid #00ff88;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .answer-label {
+            color: #00ff88;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            display: block;
+            letter-spacing: 1px;
+        }
+
+        .answer-text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #d0d0d0;
+        }
+
+        .popup-tip {
+            font-size: 0.95rem;
+            color: #fff;
+            padding: 15px;
+            background: rgba(255, 107, 53, 0.08);
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-color);
+        }
+
+        .tip-label {
+            color: var(--accent-color);
+            font-weight: 700;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        #overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.93);
+            z-index: 10003;
+            display: none;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+        }
+
+        #overlay.show {
+            display: block;
+        }
+
+        .close-btn {
+            background: linear-gradient(135deg, var(--accent-color), #ff9900);
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            width: 100%;
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .close-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 45px rgba(255,107,53,0.4);
+        }
+
+        /* FOOTER */
+        .footer {
+            background: rgba(10, 14, 39, 0.95);
+            border-top: 2px solid var(--border-color);
+            padding: 30px;
+            margin-top: 60px;
+            text-align: center;
+            color: #a0a0a0;
+            font-size: 0.9rem;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-in {
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .controls-section {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 30px 20px;
+            }
+            .content-section {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 15px;
+                font-size: 0.85rem;
+            }
+            .page-title {
+                font-size: 2rem;
+            }
+            .topic-info h1 {
+                font-size: 1.4rem;
+            }
+            #questionPopup {
+                padding: 30px;
+            }
+            .controls-section {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">👔</div>
+                <span>Codeverse Pro</span>
+            </div>
+            <div class="nav-buttons">
+                <button class="nav-btn active" onclick="switchPanel('interview')">📋 Interview</button>
+                <button class="nav-btn" onclick="switchPanel('cv-analyzer')">📄 CV Analyzer</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container">
+        <div class="header">
+            <h1 class="page-title">👔 Interview Master Pro</h1>
+            <p class="page-subtitle">Enterprise Interview Platform with AI-Powered CV Analysis</p>
+        </div>
+
+        <!-- INTERVIEW PANEL -->
+        <div id="interviewPanel" class="panel active">
+            <!-- DEPARTMENT SELECTOR -->
+            <div style="margin-bottom: 40px;">
+                <h2 style="color: var(--primary-color); margin-bottom: 20px; font-size: 1.2rem;">Step 1: Select Department</h2>
+                <div class="department-selector" id="departmentSelector"></div>
+            </div>
+
+            <!-- CONTROLS -->
+            <div class="controls-section">
+                <div class="control-group">
+                    <label class="control-label">🔍 Search Topics</label>
+                    <input type="text" class="search-input" id="searchInput" placeholder="Type a topic..." onkeyup="filterTopics()">
+                    <div class="search-dropdown" id="searchDropdown"></div>
+                </div>
+
+                <div class="control-group">
+                    <label class="control-label">📚 Or Select from List</label>
+                    <select class="topic-select" id="topicSelect" onchange="selectTopic()">
+                        <option value="">-- Choose a Topic --</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- DIFFICULTY SELECTOR -->
+            <div style="margin-bottom: 30px; padding: 20px; background: var(--card-bg); border: 2px solid var(--border-color); border-radius: 10px; display: none;" id="difficultySelectorContainer">
+                <div style="color: var(--primary-color); font-weight: 700; margin-bottom: 15px; text-transform: uppercase; font-size: 0.95rem;">Select Question Difficulty Level</div>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button class="difficulty-btn active" onclick="setDifficulty('Beginner', event)" style="flex: 1; min-width: 120px; padding: 12px 15px; border: 2px solid var(--border-color); background: rgba(0, 212, 255, 0.1); color: #a0a0a0; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s;">🟢 Beginner</button>
+                    <button class="difficulty-btn" onclick="setDifficulty('Intermediate', event)" style="flex: 1; min-width: 120px; padding: 12px 15px; border: 2px solid var(--border-color); background: rgba(0, 212, 255, 0.1); color: #a0a0a0; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s;">🟡 Intermediate</button>
+                    <button class="difficulty-btn" onclick="setDifficulty('Advanced', event)" style="flex: 1; min-width: 120px; padding: 12px 15px; border: 2px solid var(--border-color); background: rgba(0, 212, 255, 0.1); color: #a0a0a0; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s;">🔴 Advanced</button>
+                </div>
+            </div>
+
+            <!-- CONTENT -->
+            <div class="content-section" id="contentSection">
+                <div id="contentArea"></div>
+            </div>
+        </div>
+
+        <!-- CV ANALYZER PANEL -->
+        <div id="cvAnalyzerPanel" class="panel">
+            <div class="cv-upload-section">
+                <h2 style="color: var(--primary-color); margin-bottom: 30px; font-size: 1.3rem;">📄 Upload Candidate CV</h2>
+                <p style="color: #a0a0a0; margin-bottom: 30px;">Drag and drop or click to upload PDF or Word document (.pdf, .doc, .docx)</p>
+                
+                <div class="upload-area" id="uploadArea" onclick="document.getElementById('cvFile').click()">
+                    <div class="upload-icon">
+                        <i class="fas fa-file-upload"></i>
+                    </div>
+                    <div class="upload-text">Drag and drop your CV here or click to browse</div>
+                    <div style="color: #666; font-size: 0.85rem;">Supports PDF, DOC, and DOCX files</div>
+                    <input type="file" id="cvFile" accept=".pdf,.doc,.docx" onchange="handleCVUpload(event)">
+                    <button class="upload-btn" style="margin-top: 20px;">
+                        <i class="fas fa-cloud-upload-alt"></i> Choose File
+                    </button>
+                </div>
+
+                <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 2rem;"></i>
+                    <p style="margin-top: 10px;">Processing CV...</p>
+                </div>
+
+                <div id="candidateProfile" class="candidate-profile">
+                    <h3 style="color: var(--primary-color); margin-bottom: 25px; font-size: 1.2rem;">✅ Candidate Profile Extracted</h3>
+                    
+                    <div class="profile-section">
+                        <div class="section-label">📛 Full Name</div>
+                        <div class="section-content" id="candidateName">-</div>
+                    </div>
+
+                    <div class="profile-section">
+                        <div class="section-label">📧 Email Address</div>
+                        <div class="section-content" id="candidateEmail">-</div>
+                    </div>
+
+                    <div class="profile-section">
+                        <div class="section-label">📱 Phone Number</div>
+                        <div class="section-content" id="candidatePhone">-</div>
+                    </div>
+
+                    <div class="profile-section">
+                        <div class="section-label">💼 Years of Experience</div>
+                        <div class="section-content" id="candidateExperience">-</div>
+                    </div>
+
+                    <div class="profile-section">
+                        <div class="section-label">🎓 Education</div>
+                        <div class="section-content" id="candidateEducation">-</div>
+                    </div>
+
+                    <div class="profile-section">
+                        <div class="section-label">🛠️ Technical Skills</div>
+                        <div class="section-content" id="candidateSkills">-</div>
+                    </div>
+
+                    <div class="profile-section">
+                        <div class="section-label">📝 Professional Summary</div>
+                        <div class="section-content" id="candidateSummary">-</div>
+                    </div>
+
+                    <button class="upload-btn" onclick="generateCustomQuestions()" style="width: 100%; margin-top: 20px; background: linear-gradient(135deg, #00ff88, var(--primary-color));">
+                        ✨ Generate Interview Questions Based on CV
+                    </button>
+
+                    <button class="upload-btn" onclick="resetCV()" style="width: 100%; margin-top: 15px; background: rgba(255, 107, 53, 0.3); border: 1px solid var(--accent-color);">
+                        🔄 Upload Another CV
+                    </button>
+                </div>
+
+                <div id="errorMessage" style="background: rgba(255, 107, 53, 0.1); border: 1px solid var(--accent-color); color: var(--accent-color); padding: 15px; border-radius: 8px; margin-top: 20px; display: none;"></div>
+                <div id="successMessage" style="background: rgba(0, 255, 136, 0.1); border: 1px solid #00ff88; color: #00ff88; padding: 15px; border-radius: 8px; margin-top: 20px; display: none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <p>&copy; <span id="year"></span> Interview Master. Enterprise Interview Platform for HR Teams.</p>
+        <p style="margin-top: 10px; font-size: 0.85rem;">🚀 Powered by OpenAI | 💯 100% Free | ♾️ Unlimited Topics</p>
+    </div>
+
+    <!-- EFFECTS -->
+    <div id="overlay" onclick="closeQuestion()"></div>
+
+    <!-- QUESTION POPUP -->
+    <div id="questionPopup">
+        <div class="popup-title" id="questionTopic"></div>
+        <div class="popup-question" id="questionText"></div>
+        <div class="popup-answer">
+            <span class="answer-label">✅ Suggested Answer:</span>
+            <div class="answer-text" id="questionAnswer"></div>
+        </div>
+        <div class="popup-tip">
+            <span class="tip-label">💡 Interview Tip:</span>
+            <div id="questionHint"></div>
+        </div>
+        <button class="close-btn" onclick="closeQuestion()">Got It! ✅</button>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:5000';
+        
+        const DEPARTMENTS = {
+            'Technology': [
+                'Variables and Data Types', 'Functions and Methods', 'Object-Oriented Programming',
+                'Arrays and Collections', 'Strings and Text Processing', 'Data Structures',
+                'Algorithms and Complexity', 'Trees and Graphs', 'Stacks and Queues', 'Linked Lists',
+                'Hash Tables and Maps', 'Binary Search Trees', 'Heaps and Priority Queues',
+                'Recursion and Dynamic Programming', 'Searching and Sorting', 'Regular Expressions',
+                'File I/O and Streams', 'Multithreading and Concurrency', 'Memory Management',
+                'Exception Handling', 'Design Patterns'
+            ],
+            'Marketing': [
+                'Market Analysis', 'Campaign Strategy', 'Brand Management', 'Digital Marketing',
+                'Customer Segmentation', 'Content Marketing', 'Social Media Strategy', 'Marketing Analytics',
+                'Market Research', 'Competitor Analysis', 'Product Positioning', 'Marketing Automation',
+                'Email Marketing', 'SEO and SEM', 'Customer Journey Mapping', 'Growth Hacking',
+                'Marketing Budget Allocation', 'Performance Metrics', 'Customer Retention', 'Market Trends Analysis'
+            ],
+            'Finance': [
+                'Financial Analysis', 'Budgeting', 'Cash Flow Management', 'Investment Analysis',
+                'Risk Management', 'Financial Reporting', 'Cost Control', 'Audit and Compliance',
+                'Taxation', 'Financial Planning', 'Asset Management', 'Liability Management',
+                'Accounting Standards', 'Internal Controls', 'Financial Forecasting', 'Profit Margin Analysis',
+                'Working Capital Management', 'Capital Structure', 'Financial Ratios', 'Treasury Management'
+            ],
+            'QA': [
+                'Test Planning', 'Test Automation', 'Bug Reporting', 'Quality Metrics',
+                'Test Case Design', 'Performance Testing', 'Security Testing', 'User Acceptance Testing',
+                'API Testing', 'Database Testing', 'UI/UX Testing', 'Regression Testing',
+                'Load Testing', 'Stress Testing', 'Mobile Testing', 'Compatibility Testing',
+                'Test Documentation', 'Quality Assurance Process', 'Defect Management', 'Test Execution'
+            ],
+            'Product': [
+                'Product Strategy', 'User Research', 'Requirements Analysis', 'Roadmap Planning',
+                'Prioritization', 'Metrics and KPIs', 'Cross-functional Collaboration', 'Product Launch',
+                'Market Fit', 'Product Lifecycle Management', 'Feature Prioritization', 'User Stories',
+                'Wireframing', 'Prototyping', 'A/B Testing', 'User Feedback Analysis',
+                'Competitive Analysis', 'Product Positioning', 'Go-to-Market Strategy', 'Customer Feedback Loop'
+            ]
+        };
+
+        let currentDepartment = null;
+        let currentCandidateData = null;
+        let selectedDifficulty = 'Beginner';
+        let currentTopic = null;
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            initializeDepartments();
+            setupDragDrop();
+            document.getElementById('year').textContent = new Date().getFullYear();
+        });
+
+        // Switch Panel
+        function switchPanel(panelName) {
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(panelName + 'Panel').classList.add('active');
+        }
+
+        // Initialize Departments
+        function initializeDepartments() {
+            const selector = document.getElementById('departmentSelector');
+            selector.innerHTML = Object.keys(DEPARTMENTS).map(dept => `
+                <button class="dept-button" onclick="selectDepartment('${dept}')">${getDeptIcon(dept)} ${dept}</button>
+            `).join('');
+        }
+
+        // Get Department Icon
+        function getDeptIcon(dept) {
+            const icons = {
+                'Technology': '💻',
+                'Marketing': '📢',
+                'Finance': '💰',
+                'QA': '🧪',
+                'Product': '🎯'
+            };
+            return icons[dept] || '📌';
+        }
+
+        // Select Department
+        function selectDepartment(dept) {
+            currentDepartment = dept;
+            
+            document.querySelectorAll('.dept-button').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const select = document.getElementById('topicSelect');
+            select.innerHTML = `<option value="">-- Choose a Topic --</option>`;
+            DEPARTMENTS[dept].forEach(topic => {
+                select.innerHTML += `<option value="${topic}">${topic}</option>`;
+            });
+
+            document.getElementById('searchInput').value = '';
+            document.getElementById('contentSection').classList.remove('show');
+            document.getElementById('searchDropdown').classList.remove('show');
+        }
+
+        // Filter Topics
+        function filterTopics() {
+            if (!currentDepartment) {
+                alert('Please select a department first');
+                return;
+            }
+
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const dropdown = document.getElementById('searchDropdown');
+            
+            if (input.length < 1) {
+                dropdown.classList.remove('show');
+                return;
+            }
+
+            const topics = DEPARTMENTS[currentDepartment];
+            const matches = topics.filter(t => t.toLowerCase().includes(input));
+
+            if (matches.length > 0) {
+                dropdown.innerHTML = matches.map(topic => `
+                    <div class="search-item" onclick="selectTopicFromSearch('${topic}')">${topic}</div>
+                `).join('');
+                dropdown.classList.add('show');
+            } else {
+                dropdown.classList.remove('show');
+            }
+        }
+
+        // Select Topic from Search
+        function selectTopicFromSearch(topic) {
+            document.getElementById('topicSelect').value = topic;
+            document.getElementById('searchInput').value = topic;
+            document.getElementById('searchDropdown').classList.remove('show');
+            selectTopic();
+        }
+
+        // Select Topic
+        async function selectTopic() {
+            const topic = document.getElementById('topicSelect').value;
+
+            if (!topic || !currentDepartment) {
+                document.getElementById('contentSection').classList.remove('show');
+                return;
+            }
+
+            try {
+                document.getElementById('contentSection').classList.add('show');
+                document.getElementById('difficultySelectorContainer').classList.add('show');
+                document.getElementById('contentArea').innerHTML = `
+                    <div style="text-align: center; color: var(--primary-color); font-size: 1.2rem;">
+                        <i class="fas fa-spinner fa-spin"></i> Loading from OpenAI...
+                    </div>
+                `;
+
+                const topicResponse = await fetch(`${API_BASE_URL}/api/topic`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ topicName: topic })
+                });
+
+                if (!topicResponse.ok) throw new Error('Failed to fetch topic');
+
+                const topicData = await topicResponse.json();
+                displayTopic(topicData);
+
+                const questionsResponse = await fetch(`${API_BASE_URL}/api/questions`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ topic: topic, count: 5, difficulty: selectedDifficulty })
+                });
+
+                if (!questionsResponse.ok) throw new Error('Failed to fetch questions');
+
+                const questionsData = await questionsResponse.json();
+                displayQuestions(questionsData.questions);
+
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('contentArea').innerHTML = `
+                    <div style="color: #ff6b35; padding: 40px; text-align: center;">
+                        ⚠️ Backend Not Connected<br><br>
+                        Make sure backend is running:<br>
+                        <code style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 5px;">node server.js</code>
+                    </div>
+                `;
+            }
+        }
+
+        // Set Difficulty and Regenerate Questions
+        async function setDifficulty(level, event) {
+            selectedDifficulty = level;
+            
+            // Update button styles
+            document.querySelectorAll('.difficulty-btn').forEach(btn => {
+                btn.style.background = 'rgba(0, 212, 255, 0.1)';
+                btn.style.borderColor = 'var(--border-color)';
+                btn.style.color = '#a0a0a0';
+            });
+            event.target.style.background = 'linear-gradient(135deg, #ff6b35, #ff9900)';
+            event.target.style.borderColor = '#ff6b35';
+            event.target.style.color = 'white';
+            
+            // If we have a topic loaded, regenerate questions with new difficulty
+            const topic = document.getElementById('topicSelect').value;
+            if (topic && currentDepartment) {
+                document.getElementById('contentArea').innerHTML = `
+                    <div style="text-align: center; color: var(--primary-color); font-size: 1.2rem;">
+                        <i class="fas fa-spinner fa-spin"></i> Regenerating questions for ${level} level...
+                    </div>
+                `;
+                
+                try {
+                    const questionsResponse = await fetch(`${API_BASE_URL}/api/questions`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ topic: topic, count: 5, difficulty: selectedDifficulty })
+                    });
+
+                    if (!questionsResponse.ok) throw new Error('Failed');
+                    const questionsData = await questionsResponse.json();
+                    
+                    // Show the previously displayed topic header first
+                    const topicResponse = await fetch(`${API_BASE_URL}/api/topic`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ topicName: topic })
+                    });
+                    
+                    if (topicResponse.ok) {
+                        const topicData = await topicResponse.json();
+                        displayTopic(topicData);
+                    }
+                    
+                    displayQuestions(questionsData.questions);
+                } catch (error) {
+                    console.error('Error:', error);
+                }
+            }
+        }
+
+        // Display Topic
+        function displayTopic(data) {
+            const contentArea = document.getElementById('contentArea');
+            
+            const html = `
+                <div class="topic-header animate-in">
+                    <div class="topic-icon">${data.icon}</div>
+                    <div class="topic-info">
+                        <h1>${data.topic}</h1>
+                        <div class="topic-meta">📂 ${currentDepartment} | 📊 ${data.difficulty.toUpperCase()}</div>
+                    </div>
+                </div>
+
+                <div class="description-box animate-in">
+                    <div class="description-title">📖 Definition</div>
+                    <div class="description-text">${data.description}</div>
+                </div>
+            `;
+
+            contentArea.innerHTML = html;
+            window.currentTopic = data.topic;
+        }
+
+        // Display Questions
+        function displayQuestions(questions) {
+            const contentArea = document.getElementById('contentArea');
+            
+            let html = `
+                <div class="questions-section animate-in">
+                    <div class="questions-title">
+                        <span>❓</span>
+                        <span>Interview Questions (${selectedDifficulty})</span>
+                    </div>
+            `;
+            
+            questions.forEach((q, i) => {
+                html += `
+                    <button class="question-button" onclick="showQuestion(${i})">
+                        <strong>Q${i + 1}:</strong> ${q.question}
+                    </button>
+                `;
+            });
+            
+            html += '</div>';
+            contentArea.innerHTML += html;
+            window.currentQuestions = questions;
+        }
+
+        // Show Question
+        function showQuestion(index) {
+            const q = window.currentQuestions[index];
+            document.getElementById('questionTopic').textContent = window.currentTopic;
+            document.getElementById('questionText').textContent = q.question;
+            document.getElementById('questionAnswer').textContent = q.answer;
+            document.getElementById('questionHint').textContent = q.tip;
+            document.getElementById('questionPopup').classList.add('show');
+            document.getElementById('overlay').classList.add('show');
+        }
+
+        // Close Question
+        function closeQuestion() {
+            document.getElementById('questionPopup').classList.remove('show');
+            document.getElementById('overlay').classList.remove('show');
+        }
+
+        // CV UPLOAD HANDLERS
+        function setupDragDrop() {
+            const uploadArea = document.getElementById('uploadArea');
+            
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('dragging');
+            });
+
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.classList.remove('dragging');
+            });
+
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('dragging');
+                
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    document.getElementById('cvFile').files = files;
+                    handleCVUpload({ target: { files } });
+                }
+            });
+        }
+
+        // Handle CV Upload
+        async function handleCVUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const validTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+            
+            if (!validTypes.includes(file.type)) {
+                showError('Please upload a PDF or Word document (.pdf, .doc, .docx)');
+                return;
+            }
+
+            try {
+                showLoading(true);
+                let text = '';
+
+                if (file.type === 'application/pdf') {
+                    text = await extractPdfText(file);
+                } else {
+                    text = await extractDocumentText(file);
+                }
+
+                const profileData = parseCVText(text);
+                currentCandidateData = profileData;
+                displayCandidateProfile(profileData);
+                
+                showLoading(false);
+                showSuccess('✅ CV successfully analyzed!');
+
+            } catch (error) {
+                showLoading(false);
+                console.error('Error:', error);
+                showError('Error processing CV. Please try again with a valid PDF or Word document.');
+            }
+        }
+
+        // Extract PDF Text
+        async function extractPdfText(file) {
+            const reader = new FileReader();
+            return new Promise((resolve, reject) => {
+                reader.onload = async (e) => {
+                    try {
+                        const text = new TextDecoder().decode(e.target.result);
+                        const lines = text.split('\n').filter(line => line.trim().length > 0);
+                        resolve(lines.join(' '));
+                    } catch (err) {
+                        reject(err);
+                    }
+                };
+                reader.onerror = reject;
+                reader.readAsArrayBuffer(file);
+            });
+        }
+
+        // Extract Document Text
+        async function extractDocumentText(file) {
+            const reader = new FileReader();
+            return new Promise((resolve, reject) => {
+                reader.onload = (e) => {
+                    try {
+                        const text = new TextDecoder().decode(e.target.result);
+                        resolve(text);
+                    } catch (err) {
+                        reject(err);
+                    }
+                };
+                reader.onerror = reject;
+                reader.readAsArrayBuffer(file);
+            });
+        }
+
+        // Parse CV Text
+        function parseCVText(text) {
+            return {
+                name: extractName(text),
+                email: extractEmail(text),
+                phone: extractPhone(text),
+                experience: extractExperience(text),
+                education: extractEducation(text),
+                skills: extractSkills(text),
+                summary: extractSummary(text)
+            };
+        }
+
+        // Extract Functions - IMPROVED
+        function extractName(text) {
+            // Try to find capitalized names at the beginning
+            const nameMatch = text.match(/([A-Z][a-zA-Z]+)\s+([A-Z][a-zA-Z]+)/);
+            return nameMatch ? `${nameMatch[1]} ${nameMatch[2]}` : 'Not detected';
+        }
+
+        function extractEmail(text) {
+            const emailMatch = text.match(/[a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+            return emailMatch ? emailMatch[0] : 'Not detected';
+        }
+
+        function extractPhone(text) {
+            const phoneMatch = text.match(/(\+?1?[\s.-]?)?(\d{3})[\s.-]?(\d{3})[\s.-]?(\d{4})|(\+\d{1,3}\s?\d{1,14})/);
+            return phoneMatch ? (phoneMatch[0] || 'Not detected') : 'Not detected';
+        }
+
+        function extractExperience(text) {
+            const expMatch = text.match(/(\d+)\s*(?:\+)?\s*(?:years?|yrs?|y\.r\.s)/i);
+            if (expMatch) {
+                const years = parseInt(expMatch[1]);
+                return `${years}+ years`;
+            }
+            return 'Not specified';
+        }
+
+        function extractEducation(text) {
+            const eduKeywords = ['PhD', 'Doctorate', 'Master', 'M\.Tech', 'MBA', 'B\.Tech', 'Bachelor', 'BSc', 'BA'];
+            for (let keyword of eduKeywords) {
+                if (new RegExp(keyword, 'i').test(text)) {
+                    return keyword;
+                }
+            }
+            return 'Not found';
+        }
+
+        function extractSkills(text) {
+            const skillKeywords = ['JavaScript', 'Python', 'Java', 'React', 'Node.js', 'SQL', 'AWS', 'Docker', 'Kubernetes', 'HTML', 'CSS', 'C++', 'Go', 'Rust', 'TypeScript', 'Vue', 'Angular', 'MongoDB', 'PostgreSQL', 'Firebase', 'Git', 'Marketing', 'Sales', 'Finance', 'Analysis', 'Strategy', 'Leadership'];
+            const skills = skillKeywords.filter(skill => new RegExp('\\b' + skill + '\\b', 'i').test(text));
+            return skills.length > 0 ? skills.slice(0, 8).join(', ') : 'Not detected';
+        }
+
+        function extractSummary(text) {
+            const lines = text.split('\n').filter(l => l.trim().length > 0);
+            const summary = lines.slice(0, 5).join(' ');
+            return summary.substring(0, 300) + (summary.length > 300 ? '...' : '');
+        }
+
+        // Display Candidate Profile
+        function displayCandidateProfile(data) {
+            console.log('Displaying candidate profile:', data);
+            
+            document.getElementById('candidateName').textContent = data.name;
+            document.getElementById('candidateEmail').textContent = data.email;
+            document.getElementById('candidatePhone').textContent = data.phone;
+            document.getElementById('candidateExperience').textContent = data.experience;
+            document.getElementById('candidateEducation').textContent = data.education;
+            document.getElementById('candidateSkills').textContent = data.skills;
+            document.getElementById('candidateSummary').textContent = data.summary;
+
+            // Calculate and display recommended difficulty based on experience
+            const expMatch = data.experience.match(/(\d+)/);
+            let recommendedDifficulty = 'Beginner';
+            if (expMatch) {
+                const years = parseInt(expMatch[1]);
+                if (years >= 5) recommendedDifficulty = 'Advanced';
+                else if (years >= 2) recommendedDifficulty = 'Intermediate';
+            }
+            
+            // Create or update recommended difficulty section
+            const profileDiv = document.getElementById('candidateProfile');
+            let difficultyDiv = profileDiv.querySelector('#recommendedDifficultySection');
+            if (!difficultyDiv) {
+                difficultyDiv = document.createElement('div');
+                difficultyDiv.id = 'recommendedDifficultySection';
+                difficultyDiv.style.marginTop = '25px';
+                difficultyDiv.style.padding = '20px';
+                difficultyDiv.style.background = 'rgba(0, 212, 255, 0.05)';
+                difficultyDiv.style.borderRadius = '8px';
+                difficultyDiv.style.borderLeft = '3px solid var(--primary-color)';
+                profileDiv.appendChild(difficultyDiv);
+            }
+            difficultyDiv.innerHTML = `
+                <div style="color: var(--primary-color); font-weight: 700; margin-bottom: 10px;">💡 Recommended Interview Difficulty</div>
+                <div style="color: #d0d0d0; font-size: 1.1rem; font-weight: 600;">${recommendedDifficulty} Level</div>
+                <div style="color: #a0a0a0; font-size: 0.9rem; margin-top: 8px;">Based on ${data.experience} of experience</div>
+            `;
+            
+            // Show the profile with animation
+            profileDiv.classList.remove('show');
+            setTimeout(() => {
+                profileDiv.classList.add('show');
+                // Scroll to profile
+                profileDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        }
+
+        // Generate Custom Questions
+        function generateCustomQuestions() {
+            if (!currentCandidateData) {
+                showError('No candidate data available');
+                return;
+            }
+
+            // Calculate recommended difficulty from CV
+            const expMatch = currentCandidateData.experience.match(/(\d+)/);
+            let recommendedLevel = 'Beginner';
+            if (expMatch) {
+                const years = parseInt(expMatch[1]);
+                if (years >= 5) recommendedLevel = 'Advanced';
+                else if (years >= 2) recommendedLevel = 'Intermediate';
+            }
+
+            // Set the difficulty
+            selectedDifficulty = recommendedLevel;
+            
+            // Show success message
+            showSuccess(`✨ Interview difficulty set to ${recommendedLevel} based on ${currentCandidateData.experience} experience!`);
+            
+            // Switch to interview panel after 1 second
+            setTimeout(() => {
+                document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                document.getElementById('interviewPanel').classList.add('active');
+                document.querySelector('[onclick="switchPanel(\'interview\')"]').classList.add('active');
+            }, 1000);
+        }
+
+        // Reset CV
+        function resetCV() {
+            document.getElementById('cvFile').value = '';
+            document.getElementById('candidateProfile').classList.remove('show');
+            document.getElementById('loadingSpinner').style.display = 'none';
+            currentCandidateData = null;
+        }
+
+        // Show Loading
+        function showLoading(show) {
+            document.getElementById('loadingSpinner').style.display = show ? 'block' : 'none';
+        }
+
+        // Show Error
+        function showError(message) {
+            const errorEl = document.getElementById('errorMessage');
+            errorEl.textContent = '❌ ' + message;
+            errorEl.style.display = 'block';
+            document.getElementById('successMessage').style.display = 'none';
+            setTimeout(() => {
+                errorEl.style.display = 'none';
+            }, 5000);
+        }
+
+        // Show Success
+        function showSuccess(message) {
+            const successEl = document.getElementById('successMessage');
+            successEl.textContent = message;
+            successEl.style.display = 'block';
+            document.getElementById('errorMessage').style.display = 'none';
+            setTimeout(() => {
+                successEl.style.display = 'none';
+            }, 3000);
+        }
+
+        // Close dropdown on click outside
+        document.addEventListener('click', (e) => {
+            if (e.target !== document.getElementById('searchInput')) {
+                document.getElementById('searchDropdown').classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
